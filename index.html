@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CHOKITO: El Secreto del Cacao</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Barra superior del HUD con iconografía vectorial ilustrada -->
+    <header id="hud-bar" class="storybook-hud" aria-label="Información de la partida">
+      <div class="hud-group hud-stats">
+        <div class="hud-badge" title="Vidas restantes">
+          <svg class="hud-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20.5C12 20.5 3.5 14.8 3.5 8.8C3.5 5.8 5.8 3.8 8.4 3.8C10.1 3.8 11.4 4.7 12 6C12.6 4.7 13.9 3.8 15.6 3.8C18.2 3.8 20.5 5.8 20.5 8.8C20.5 14.8 12 20.5 12 20.5Z" fill="#c45b3b" stroke="#221007" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="8.2" cy="7.5" rx="1.6" ry="1.1" transform="rotate(-25 8.2 7.5)" fill="#f6e7c8" opacity="0.75"/>
+          </svg>
+          <span class="hud-label">VIDAS</span>
+          <div id="hud-lives" class="lives-hearts" aria-label="Vidas"></div>
+        </div>
+
+        <div class="hud-badge" title="Semillas ancestrales recolectadas">
+          <svg class="hud-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5C16.5 6.5 17 15.5 12 20.5C7 15.5 7.5 6.5 12 3.5Z" fill="#e8b838" stroke="#221007" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M12 5.5V18.5" stroke="#8f5f12" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse cx="14.5" cy="4" rx="3.2" ry="1.6" transform="rotate(-28 14.5 4)" fill="#7f9648" stroke="#221007" stroke-width="1.3"/>
+          </svg>
+          <span class="hud-label">SEMILLAS</span>
+          <span id="hud-seeds" class="hud-value">0 / 3</span>
+        </div>
+
+        <div class="hud-badge" title="Granos de cacao">
+          <svg class="hud-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="6.2" ry="8.2" transform="rotate(-15 12 12)" fill="#6b3518" stroke="#221007" stroke-width="1.9"/>
+            <path d="M10.5 5.5C12.5 10 12.2 14.5 13.5 18.5" stroke="#221007" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="9.6" cy="9.2" rx="1.3" ry="2.4" transform="rotate(-15 9.6 9.2)" fill="#b06b40" opacity="0.75"/>
+          </svg>
+          <span class="hud-label">CACAO</span>
+          <span id="hud-beans" class="hud-value">0</span>
+        </div>
+
+        <div class="hud-badge" title="Monedas doradas">
+          <svg class="hud-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" fill="#e8b838" stroke="#221007" stroke-width="1.9"/>
+            <circle cx="12" cy="12" r="5.3" fill="none" stroke="#fff1a6" stroke-width="1.4"/>
+            <path d="M12 8.5C13.6 10 13.6 14 12 15.5C10.4 14 10.4 10 12 8.5Z" fill="#9c6c12"/>
+          </svg>
+          <span class="hud-label">MONEDAS</span>
+          <span id="hud-coins" class="hud-value">0</span>
+        </div>
+
+        <div class="hud-badge" title="Puntuación total">
+          <span class="hud-label">PUNTOS</span>
+          <span id="hud-score" class="hud-value gold">00000</span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-progress-wrap">
+        <div class="level-tag">
+          <span id="hud-level-name">Bosque Encantado</span>
+          <span id="hud-difficulty-pill" class="diff-pill diff-easy">FÁCIL</span>
+        </div>
+        <div class="progress-track" title="Progreso hacia el Santuario del Cacao">
+          <div id="hud-progress-fill" class="progress-fill"></div>
+          <span id="hud-progress-marker" class="progress-marker" aria-hidden="true"></span>
+          <svg class="progress-goal-svg" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 18V7L10 3L17 7V18H13V11H7V18H3Z" fill="#e8b838" stroke="#221007" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hud-group hud-actions">
+        <button id="btn-touch-toggle" class="art-btn small icon-only" type="button" title="Mostrar/ocultar controles táctiles" aria-label="Controles táctiles">
+          <svg viewBox="0 0 24 24" class="btn-svg"><rect x="3" y="7" width="18" height="10" rx="5" fill="#f6e7c8" stroke="#221007" stroke-width="1.8"/><path d="M8 10V14M6 12H10" stroke="#221007" stroke-width="1.8" stroke-linecap="round"/><circle cx="15.5" cy="11" r="1.2" fill="#c45b3b"/><circle cx="17.5" cy="13" r="1.2" fill="#5e6d3b"/></svg>
+        </button>
+        <button id="btn-mute" class="art-btn small icon-only" type="button" title="Silenciar / Activar música y efectos (M)" aria-label="Sonido">🔊</button>
+        <button id="btn-pause" class="art-btn small icon-only" type="button" title="Pausar juego (P)" aria-label="Pausa">⏸</button>
+      </div>
+    </header>
+
+    <!-- Contenedor principal del lienzo HD 2D y pantallas superpuestas -->
+    <main id="stage-wrapper">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="Lienzo 2D ilustrado del videojuego Chokito: El Secreto del Cacao"></canvas>
+
+      <!-- Notificación flotante dentro del juego -->
+      <div id="toast-banner" class="hidden" role="status" aria-live="polite"></div>
+
+      <!-- Pantalla de Inicio -->
+      <section id="screen-start" class="overlay-screen">
+        <div class="start-card storybook-box">
+          <div class="start-header">
+            <p class="subtitle-kicker">✦ CUENTO DE AVENTURA ILUSTRADO ✦</p>
+            <h1 class="game-title">CHOKITO</h1>
+            <h2 class="game-subtitle">EL SECRETO DEL CACAO</h2>
+          </div>
+
+          <div class="start-body">
+            <div class="portrait-frame">
+              <canvas id="chokito-portrait" width="320" height="320" aria-label="Ilustración 2D de Chokito"></canvas>
+              <span class="portrait-caption">Chokito, Explorador del Cacao</span>
+            </div>
+
+            <div class="start-info">
+              <p class="story-blurb">
+                El bosque del cacao ha perdido su energía natural porque criaturas misteriosas robaron las <strong>semillas ancestrales</strong>. ¡Ayuda a Chokito a recuperarlas, descubrir secretos y devolverle la vida al Santuario!
+              </p>
+
+              <div class="difficulty-selector" role="radiogroup" aria-label="Selecciona el nivel de dificultad">
+                <p class="selector-title">ELIGE TU AVENTURA Y DIFICULTAD:</p>
+                <div class="diff-grid">
+                  <button type="button" class="diff-card active" data-level="0">
+                    <span class="diff-badge diff-easy">FÁCIL</span>
+                    <span class="diff-name">Nivel 1: El Bosque Encantado</span>
+                    <span class="diff-meta">3 Semillas • Enemigos lentos</span>
+                  </button>
+                  <button type="button" class="diff-card" data-level="1">
+                    <span class="diff-badge diff-medium">MEDIO</span>
+                    <span class="diff-name">Nivel 2: Ruinas de Terracota</span>
+                    <span class="diff-meta">4 Semillas • Plataformas móviles</span>
+                  </button>
+                  <button type="button" class="diff-card" data-level="2">
+                    <span class="diff-badge diff-hard">DIFÍCIL</span>
+                    <span class="diff-name">Nivel 3: Cumbre del Santuario</span>
+                    <span class="diff-meta">5 Semillas • Trampas y guardianes</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="start-buttons">
+                <button id="btn-play" class="art-btn primary large" type="button">▶ JUGAR</button>
+                <button id="btn-instructions" class="art-btn secondary large" type="button">📖 INSTRUCCIONES</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pantalla / Modal de Instrucciones -->
+      <section id="screen-instructions" class="overlay-screen hidden" aria-modal="true" role="dialog">
+        <div class="modal-card storybook-box">
+          <h2 class="modal-title">📖 GUÍA DE AVENTURA</h2>
+          <div class="instructions-grid">
+            <div class="inst-block">
+              <h3>🎯 Objetivo</h3>
+              <p>Explora el bosque ilustrado, reúne todas las <strong>Semillas Ancestrales</strong> doradas y entra al <strong>Santuario del Cacao</strong> al final del nivel.</p>
+              <p>Busca cortinas de follaje sospechosas o cornisas elevadas: ¡ocultan <strong>caminos secretos</strong> con tesoros!</p>
+            </div>
+
+            <div class="inst-block">
+              <h3>⌨️ Controles (PC)</h3>
+              <ul class="key-list">
+                <li><kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> — Caminar / Correr (<kbd>Shift</kbd> sprint rápido)</li>
+                <li><kbd>Espacio</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> — Saltar</li>
+                <li><kbd>X</kbd> — Lanzar bolas de cacao</li>
+                <li><kbd>P</kbd> — Pausar partida</li>
+                <li><kbd>M</kbd> — Activar/silenciar música pirata</li>
+              </ul>
+            </div>
+
+            <div class="inst-block">
+              <h3>📱 Controles (Móvil)</h3>
+              <p>Usa los botones táctiles en pantalla para moverte a izquierda/derecha, saltar y lanzar bolas de cacao.</p>
+            </div>
+
+            <div class="inst-block">
+              <h3>🍫 Objetos y Peligros</h3>
+              <ul class="key-list">
+                <li><strong>Semilla Ancestral:</strong> Desbloquea el Santuario (+500 pts).</li>
+                <li><strong>Grano de Cacao &amp; Moneda:</strong> Aumentan tu puntuación.</li>
+                <li><strong>Corazón de Cacao:</strong> Recupera 1 vida en zonas secretas.</li>
+                <li><strong>Criaturas y Espinas:</strong> Evítalas o derrótalas lanzando bolas de cacao.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-close-instructions" class="art-btn primary" type="button">ENTENDIDO</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pantalla de Pausa -->
+      <section id="screen-pause" class="overlay-screen hidden" aria-modal="true" role="dialog">
+        <div class="modal-card compact storybook-box">
+          <h2 class="modal-title">⏸ JUEGO EN PAUSA</h2>
+          <p class="modal-sub">Tómate un respiro de chocolate artesanal.</p>
+          <div class="vertical-actions">
+            <button id="btn-resume" class="art-btn primary" type="button">▶ CONTINUAR</button>
+            <button id="btn-pause-restart" class="art-btn secondary" type="button">↻ REINICIAR NIVEL</button>
+            <button id="btn-pause-menu" class="art-btn" type="button">🏠 MENÚ PRINCIPAL</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pantalla de Victoria -->
+      <section id="screen-victory" class="overlay-screen hidden" aria-modal="true" role="dialog">
+        <div class="modal-card compact storybook-box victory-theme">
+          <div class="celebrate-badge">✦ ¡VICTORIA! ✦</div>
+          <h2 id="victory-title" class="modal-title">¡SANTUARIO RESTAURADO!</h2>
+          <p id="victory-subtitle" class="modal-sub">Chokito devolvió la energía al bosque del cacao.</p>
+
+          <div class="stats-summary">
+            <div class="stat-row"><span>Puntuación</span><strong id="vic-score">0</strong></div>
+            <div class="stat-row"><span>Semillas Ancestrales</span><strong id="vic-seeds">0 / 0</strong></div>
+            <div class="stat-row"><span>Granos de Cacao</span><strong id="vic-beans">0</strong></div>
+            <div class="stat-row"><span>Monedas</span><strong id="vic-coins">0</strong></div>
+            <div class="stat-row"><span>Secretos Descubiertos</span><strong id="vic-secrets">0 / 0</strong></div>
+          </div>
+
+          <div class="vertical-actions">
+            <button id="btn-next-level" class="art-btn primary" type="button">➡ SIGUIENTE NIVEL</button>
+            <button id="btn-victory-replay" class="art-btn secondary" type="button">↻ VOLVER A JUGAR</button>
+            <button id="btn-victory-menu" class="art-btn" type="button">🏠 MENÚ PRINCIPAL</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pantalla de Derrota -->
+      <section id="screen-gameover" class="overlay-screen hidden" aria-modal="true" role="dialog">
+        <div class="modal-card compact storybook-box defeat-theme">
+          <div class="defeat-badge">✖ DERROTA</div>
+          <h2 class="modal-title">CHOKITO HA CAÍDO</h2>
+          <p id="gameover-reason" class="modal-sub">Las criaturas del bosque protegieron las semillas esta vez.</p>
+
+          <div class="stats-summary">
+            <div class="stat-row"><span>Puntuación</span><strong id="go-score">0</strong></div>
+            <div class="stat-row"><span>Semillas Reunidas</span><strong id="go-seeds">0 / 0</strong></div>
+            <div class="stat-row"><span>Progreso del Nivel</span><strong id="go-progress">0%</strong></div>
+          </div>
+
+          <div class="vertical-actions">
+            <button id="btn-retry" class="art-btn primary" type="button">↻ VOLVER A JUGAR</button>
+            <button id="btn-gameover-menu" class="art-btn" type="button">🏠 MENÚ PRINCIPAL</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Controles táctiles para dispositivos móviles -->
+    <div id="touch-controls" class="touch-hidden" aria-label="Controles táctiles">
+      <div class="touch-left">
+        <button id="touch-left" class="touch-btn dir-btn" type="button" aria-label="Mover a la izquierda">◀</button>
+        <button id="touch-right" class="touch-btn dir-btn" type="button" aria-label="Mover a la derecha">▶</button>
+      </div>
+      <div class="touch-right">
+        <button id="touch-attack" class="touch-btn action-btn attack" type="button" aria-label="Lanzar bola de cacao">
+          <span class="touch-sub">CACAO</span>
+          <span class="touch-key">X</span>
+        </button>
+        <button id="touch-jump" class="touch-btn action-btn jump" type="button" aria-label="Saltar">
+          <span class="touch-sub">SALTAR</span>
+          <span class="touch-key">▲</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
